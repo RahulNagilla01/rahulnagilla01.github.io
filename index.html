@@ -1,486 +1,206 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahul Nagilla - Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #ffffff;
-        }
-
-        .container {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* Left Sidebar */
-        .sidebar {
-            width: 280px;
-            background-color: #8C1515;
-            color: #ffffff;
-            padding: 40px 30px;
-            position: fixed;
-            height: 100vh;
-            overflow-y: auto;
-        }
-
-        .profile-photo {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            margin: 0 auto 25px;
-            display: block;
-            border: 4px solid #ffffff;
-            object-fit: cover;
-            background-color: #ecf0f1;
-        }
-
-        .sidebar h1 {
-            font-size: 24px;
-            margin-bottom: 8px;
-            text-align: center;
-            font-weight: 600;
-        }
-
-        .sidebar .title {
-            font-size: 14px;
-            text-align: center;
-            margin-bottom: 25px;
-            opacity: 0.9;
-            font-weight: 300;
-        }
-
-        .contact-info {
-            margin-top: 30px;
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        .contact-info a {
-            color: #ffffff;
-            text-decoration: none;
-            border-bottom: 1px solid transparent;
-            transition: border-bottom 0.3s;
-        }
-
-        .contact-info a:hover {
-            border-bottom: 1px solid #ffffff;
-        }
-
-        .contact-info p {
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-        }
-
-        .contact-info i {
-            margin-right: 10px;
-            min-width: 18px;
-        }
-
-        .nav-links {
-            margin-top: 35px;
-            padding-top: 25px;
-            border-top: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .nav-links a {
-            display: block;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 10px 0;
-            font-size: 14px;
-            transition: padding-left 0.3s;
-        }
-
-        .nav-links a:hover {
-            padding-left: 10px;
-        }
-
-        /* Main Content */
-        .main-content {
-            margin-left: 280px;
-            flex: 1;
-            padding: 60px 80px;
-            max-width: 1000px;
-        }
-
-        .section {
-            margin-bottom: 60px;
-        }
-
-        .section h2 {
-            font-size: 28px;
-            margin-bottom: 20px;
-            color: #2c3e50;
-            border-bottom: 2px solid #2c3e50;
-            padding-bottom: 10px;
-        }
-
-        .about p {
-            margin-bottom: 15px;
-            text-align: justify;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        .research-interests {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .interest-tag {
-            background-color: #ecf0f1;
-            color: #2c3e50;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        /* Publications */
-        .publication-item {
-            margin-bottom: 25px;
-            padding: 20px;
-            background-color: #f8f9fa;
-            border-left: 3px solid #2c3e50;
-            border-radius: 4px;
-        }
-
-        .publication-item .authors {
-            font-size: 14px;
-            margin-bottom: 5px;
-        }
-
-        .publication-item .title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 5px;
-        }
-
-        .publication-item .venue {
-            font-style: italic;
-            font-size: 14px;
-            color: #555;
-            margin-bottom: 8px;
-        }
-
-        .publication-item .status {
-            display: inline-block;
-            background-color: #2c3e50;
-            color: #ffffff;
-            padding: 3px 10px;
-            border-radius: 3px;
-            font-size: 12px;
-            margin-top: 5px;
-        }
-
-        /* Projects */
-        .project-item {
-            margin-bottom: 30px;
-        }
-
-        .project-item h3 {
-            font-size: 18px;
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-
-        .project-item p {
-            margin-bottom: 8px;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        .project-item .tech-stack {
-            font-size: 13px;
-            color: #555;
-            font-style: italic;
-            margin-top: 8px;
-        }
-
-        /* News/Updates */
-        .news-item {
-            margin-bottom: 15px;
-            padding-left: 20px;
-            border-left: 2px solid #ecf0f1;
-        }
-
-        .news-item .date {
-            font-weight: 600;
-            color: #2c3e50;
-            font-size: 14px;
-            margin-bottom: 3px;
-        }
-
-        .news-item p {
-            font-size: 14px;
-            color: #555;
-        }
-
-        /* Links */
-        .main-content a {
-            color: #2c3e50;
-            text-decoration: none;
-            border-bottom: 1px solid #2c3e50;
-        }
-
-        .main-content a:hover {
-            opacity: 0.7;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-            }
-            
-            .sidebar {
-                position: relative;
-                width: 100%;
-                height: auto;
-                padding: 30px 20px;
-            }
-            
-            .main-content {
-                margin-left: 0;
-                padding: 40px 20px;
-            }
-            
-            .profile-photo {
-                width: 150px;
-                height: 150px;
-            }
-        }
-
-        /* Footer */
-        footer {
-            margin-top: 60px;
-            padding-top: 30px;
-            border-top: 1px solid #ecf0f1;
-            text-align: center;
-            color: #999;
-            font-size: 13px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rahul Nagilla — undergraduate computer science student and machine learning researcher. Research in federated learning, continual learning and statistical representation modeling.">
+  <meta name="color-scheme" content="light">
+  <title>Rahul Nagilla | Research</title>
+  <style>
+    :root {
+      --bg: #fff;
+      --ink: #242a30;
+      --muted: #58616b;
+      --rule: #dce1e5;
+      --link: #225a86;
+      --heading: #20262d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-underline-offset: .19em; text-decoration-thickness: 1px; }
+    a:hover { color: #143a58; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    .wrap { max-width: 920px; margin-inline: auto; padding-inline: 28px; }
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .header-inner {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 1.25rem; padding-block: 20px; flex-wrap: wrap;
+    }
+    .brand, nav, .eyebrow, .meta, .links, .contact, footer, .skip {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .brand { font-size: 15px; font-weight: 650; text-decoration: none; color: var(--heading); }
+    nav { display: flex; flex-wrap: wrap; gap: 7px 21px; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--link); text-decoration: underline; }
+    .skip { position: absolute; top: -100px; left: 15px; padding: 10px; background: white; z-index: 10; }
+    .skip:focus { top: 10px; }
+    main { padding-block: 52px 38px; }
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) 152px; gap: 34px; align-items: start; }
+    h1, h2, h3 { color: var(--heading); line-height: 1.25; }
+    h1 { font-size: clamp(32px, 5vw, 42px); letter-spacing: -.035em; font-weight: 500; margin: 0 0 10px; }
+    .eyebrow { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 20px; }
+    .portrait { width: 152px; height: 190px; object-fit: cover; object-position: center; border-radius: 3px; border: 1px solid var(--rule); display: block; }
+    p { margin: 0 0 13px; }
+    .contact { display: flex; flex-wrap: wrap; gap: 8px 17px; margin-top: 17px; font-size: 14px; }
+    section { margin-top: 40px; scroll-margin-top: 16px; }
+    h2 { font-size: 25px; font-weight: 500; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); letter-spacing: -.015em; }
+    h3 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+    .entry + .entry { margin-top: 22px; }
+    .entry p:last-child { margin-bottom: 0; }
+    .meta { color: var(--muted); font-size: 13px; line-height: 1.55; margin-bottom: 7px; }
+    .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 20px; flex-wrap: wrap; }
+    .entry-head .meta { white-space: nowrap; }
+    .pubs { list-style: none; margin: 0; padding: 0; }
+    .pubs li + li { margin-top: 20px; }
+    .pub-title { font-weight: 600; line-height: 1.45; margin-bottom: 4px; }
+    .authors { font-size: 15px; margin-bottom: 3px; }
+    .venue { font-size: 15px; color: var(--muted); margin-bottom: 4px; }
+    .links { font-size: 13px; margin: 3px 0 0; }
+    .interests { color: var(--muted); font-size: 16px; }
+    footer { border-top: 1px solid var(--rule); padding-block: 18px 24px; font-size: 12px; color: var(--muted); }
+    @media (max-width: 600px) {
+      .wrap { padding-inline: 21px; }
+      .header-inner { padding-block: 15px; gap: 10px; }
+      nav { gap: 7px 16px; }
+      main { padding-top: 32px; }
+      .intro { grid-template-columns: minmax(0, 1fr) 94px; gap: 17px; }
+      .portrait { width: 94px; height: 118px; }
+      .bio { grid-column: 1 / -1; }
+      section { margin-top: 32px; }
+      h2 { font-size: 23px; }
+      body { font-size: 16px; }
+      .entry-head .meta { white-space: normal; }
+    }
+    @media print {
+      .site-header, .skip { display: none; }
+      body { font-size: 11pt; }
+      .wrap { max-width: none; padding: 0; }
+      main { padding: 0; }
+      a { color: inherit; }
+      section { margin-top: 22px; }
+      .entry, .pubs li { break-inside: avoid; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
- 
-        <aside class="sidebar">
-            <img src="profile_photo.jpeg" alt="Kenny [Last Name]" class="profile-photo">
-
-            
-            <h1>Rahul Nagilla</h1>
-            <p class="title">Undergraduate Researcher<br>Bennett University</p>
-            
-            <div class="contact-info">
-                <p><i>✉️</i> <a href="mailto:your.email@example.com">rahulnagilla01@gmail.com</a></p>
-                <p><i>📍</i> Hyderabad, India</p>
-                <p><i>🔗</i> <a href="https://github.com/yourusername" target="_blank">GitHub</a></p>
-                <p><i>🔗</i> <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a></p>
-                <p><i>📄</i> <a href="cv.pdf" target="_blank">Download CV</a></p>
-            </div>
-            
-            <nav class="nav-links">
-                <a href="#about">About</a>
-                <a href="#research">Research</a>
-                <a href="#publications">Publications</a>
-                <a href="#projects">Projects</a>
-                <a href="#news">News</a>
-            </nav>
-        </aside>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- About Section -->
-            <section id="about" class="section about">
-                <h2>About Me</h2>
-                <p>
-                    I am a second-year undergraduate student at Bennett University pursuing B.Tech in Computer Science & Engineering 
-                    with a specialization in Artificial Intelligence. My research interests lie at the intersection of 
-                    <strong>computer vision</strong>, <strong>explainable AI</strong>, and <strong>deep learning</strong>.
-                </p>
-                <p>
-                    Currently, I am exploring Vision Transformers and their applications in agricultural AI and medical imaging. 
-                    I am particularly interested in understanding how different neural architectures process visual information and 
-                    developing interpretable models for real-world deployment.
-                </p>
-                <p>
-                    I am seeking <strong>summer research internship opportunities (May-July 2026)</strong> to work on 
-                    cutting-edge problems in computer vision and contribute to impactful research. Based in Hyderabad, 
-                    I am available for in-person collaboration.
-                </p>
-
-                <div class="research-interests">
-                    <span class="interest-tag">Computer Vision</span>
-                    <span class="interest-tag">Multimodal Learning</span>
-                    <span class="interest-tag">Explainable AI</span>
-                    <span class="interest-tag">Efficient ML</span>
-                </div>
-            </section>
-
-            <!-- Research Section -->
-            <section id="research" class="section">
-                <h2>Research Experience</h2>
-                
-                <div class="project-item">
-                    <h3>Vision Transformers vs CNNs for Agricultural Disease Detection</h3>
-                    <p><em>Research Assistant, Bennett University | May 2025 - Jan 2026</em></p>
-                    <p>
-                        Conducted rigorous comparison of ViT-B/16 and ResNet-50 architectures for potato foliar disease 
-                        classification. Implemented 5-fold cross-validation with ANOVA testing (F=10.946, p=0.0107) and 
-                        explainable AI analysis (Grad-CAM vs Attention Rollout). Achieved 99.12% accuracy with ViT 
-                        demonstrating superior stability and interpretability.
-                    </p>
-                    <p class="tech-stack">
-                        <strong>Technologies:</strong> PyTorch, Vision Transformers, Statistical Analysis, XAI
-                    </p>
-                </div>
-
-                <div class="project-item">
-                    <h3>AI Techniques in Medical Imaging - Systematic Review</h3>
-                    <p><em>Research Assistant, Bennett University | Jul 2024 - Dec 2024</em></p>
-                    <p>
-                        First author on systematic review analyzing 30+ papers comparing ML vs DL approaches for mpox detection. 
-                        Demonstrated superior performance of deep learning models and compiled repository of publicly 
-                        available datasets for research community. Published during first year of undergraduate studies.
-                    </p>
-                    <p class="tech-stack">
-                        <strong>Focus:</strong> Literature Review, Medical AI, Deep Learning
-                    </p>
-                </div>
-
-                <div class="project-item">
-                    <h3>Few-Shot Object Detection Using Meta-Learning</h3>
-                    <p><em>Ongoing Research, Bennett University | Jan 2026 - Present</em></p>
-                    <p>
-                        Collaborating with faculty on data-efficient object detection methodologies. Investigating 
-                        meta-learning strategies for rapid adaptation to novel object categories with limited examples.
-                    </p>
-                    <p class="tech-stack">
-                        <strong>Expected Completion:</strong> March 2026
-                    </p>
-                </div>
-            </section>
-
-            <!-- Publications Section -->
-            <section id="publications" class="section">
-                <h2>Publications</h2>
-                
-                <div class="publication-item">
-                    <p class="authors">
-                        <strong>Rahul Nagilla</strong>, Monia Digra, Jyoti Nagpal, Shivani Jain
-                    </p>
-                    <p class="title">
-                        Benchmarking Vision Transformers and CNNs for Potato Foliar Disease: A Statistically 
-                        Validated Study on Model Stability and Feature Attribution
-                    </p>
-                    <p class="venue">
-                        International Conference on Technology, Innovation and Society (ICTIS-2026), Bangkok, Thailand
-                    </p>
-                    <span class="status">Accepted</span>
-                </div>
-
-                <div class="publication-item">
-                    <p class="authors">
-                        <strong>Kenny [Last Name]</strong> et al.
-                    </p>
-                    <p class="title">
-                        Analysis of AI Techniques in Mpox Detection: A Systematic Review
-                    </p>
-                    <p class="venue">
-                        International Conference on Data Analytics and Management (ICDAM-2025)
-                    </p>
-                    <span class="status">Published</span>
-                    <p style="font-size: 12px; color: #666; margin-top: 8px;">
-                        <em>* Completed during 1st year of undergraduate studies</em>
-                    </p>
-                </div>
-            </section>
-
-            <!-- Projects Section -->
-            <section id="projects" class="section">
-                <h2>Selected Projects</h2>
-                
-                <div class="project-item">
-                    <h3>Krishi Darpan - AI Platform for Smallholder Farmers</h3>
-                    <p>
-                        Developed end-to-end mobile application for automated plant disease diagnosis. Trained MobileNetV2 
-                        for 137-class disease classification achieving 92% accuracy. Optimized for edge deployment using 
-                        TensorFlow Lite (&lt;50MB, &lt;200ms inference).
-                    </p>
-                    <p class="tech-stack">
-                        <strong>Tech Stack:</strong> PyTorch, TensorFlow Lite, Android Studio, Flask
-                    </p>
-                </div>
-
-                <div class="project-item">
-                    <h3>CYMBOT - Conversational AI for Mental Health</h3>
-                    <p>
-                        Built therapeutic chatbot using Ollama 7B with custom prompt engineering. Implemented conversation 
-                        context management and safety guardrails for responsible AI deployment.
-                    </p>
-                    <p class="tech-stack">
-                        <strong>Tech Stack:</strong> Ollama, Flask, Python, Mobile Development
-                    </p>
-                </div>
-
-                <div class="project-item">
-                    <h3>CollabX - Team Collaboration Platform</h3>
-                    <p>
-                        Java-based desktop application for project management featuring Kanban boards, real-time chat, 
-                        and task tracking. Designed for small team coordination and productivity.
-                    </p>
-                    <p class="tech-stack">
-                        <strong>Tech Stack:</strong> Java, JavaFX, SQLite
-                    </p>
-                </div>
-            </section>
-
-            <!-- News/Updates Section -->
-            <section id="news" class="section">
-                <h2>News & Updates</h2>
-                
-                <div class="news-item">
-                    <p class="date">January 2026</p>
-                    <p>Paper on Vision Transformers vs CNNs accepted at ICTIS-2026, Bangkok, Thailand</p>
-                </div>
-
-                <div class="news-item">
-                    <p class="date">January 2026</p>
-                    <p>Started collaboration on few-shot object detection research project</p>
-                </div>
-
-                <div class="news-item">
-                    <p class="date">December 2024</p>
-                    <p>Published systematic review on AI techniques in medical imaging at ICDAM-2025</p>
-                </div>
-
-                <div class="news-item">
-                    <p class="date">May 2024</p>
-                    <p>Published first research paper during 1st year of undergraduate studies</p>
-                </div>
-            </section>
-
-            <footer>
-                <p>&copy; 2026 Kenny [Last Name]. Last updated: February 2026</p>
-                <p>Built with HTML & CSS | Hosted on GitHub Pages</p>
-            </footer>
-        </main>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">Rahul Nagilla</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="mailto:rahulnagilla01@gmail.com">Contact</a>
+      </nav>
     </div>
+  </header>
+  <main id="content" class="wrap">
+    <div id="about" class="intro">
+      <div>
+        <h1>Rahul Nagilla</h1>
+        <p class="eyebrow">Undergraduate, Computer Science (AI), Bennett University<br>
+          Research Intern, VIGIL Lab, IIT Hyderabad</p>
+        <div class="contact">
+          <a href="mailto:rahulnagilla01@gmail.com">Email</a>
+          <a href="https://github.com/RahulNagilla01">GitHub</a>
+          <a href="https://www.linkedin.com/in/rahulnagilla/">LinkedIn</a>
+        </div>
+      </div>
+      <img class="portrait" src="profile_photo.jpeg" alt="Portrait of Rahul Nagilla" width="152" height="190">
+      <div class="bio" style="grid-column: 1 / -1;">
+        <p>I am an undergraduate student at Bennett University, pursuing a B.Tech. in Computer Science with a specialization in Artificial Intelligence (expected 2028). I am currently a research intern at the VIGIL Lab, Indian Institute of Technology Hyderabad, advised by Prof. C. Krishna Mohan.</p>
+        <p>My research concerns learning from data that are distributed, heterogeneous and change over time. I am interested in how statistical structure in learned representations can help models retain knowledge and adapt to new classes. My earlier work examined visual representations in convolutional networks and Vision Transformers, as well as data limitations in medical image analysis.</p>
+        <p class="interests"><strong>Research interests:</strong> Federated learning, continual learning, statistical machine learning, representation learning and distributed optimization.</p>
+        <p>I am interested in visiting research opportunities in 2027, including semester-long collaborations. Please feel free to reach out by <a href="mailto:rahulnagilla01@gmail.com">email</a>.</p>
+      </div>
+    </div>
+
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research experience</h2>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Indian Institute of Technology Hyderabad</h3>
+          <span class="meta">Jul 2026 – present</span>
+        </div>
+        <p class="meta">Research Intern · VIGIL Lab · Advisor: Prof. C. Krishna Mohan</p>
+        <p>I work on federated class-incremental learning, with an emphasis on catastrophic forgetting and statistical heterogeneity. My responsibilities include mathematical formulation, PyTorch implementation and experimental evaluation of learning algorithms under changing client data distributions.</p>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Bennett University</h3>
+          <span class="meta">Jun – Oct 2025</span>
+        </div>
+        <p class="meta">Research Assistant · Advisor: Dr. Jyoti Nagpal</p>
+        <p>Compared ViT-B/16 and ResNet-50 on potato foliar disease classification, using cross-validation, statistical testing and feature attribution to study performance and differences in visual representations.</p>
+        <p class="links"><a href="https://github.com/RahulNagilla01/AttentionVsConvolution">Research code</a></p>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Bennett University</h3>
+          <span class="meta">Aug – Dec 2024</span>
+        </div>
+        <p class="meta">Research Assistant · Advisor: Dr. Apeksha Koul</p>
+        <p>Conducted a systematic review of machine learning approaches for mpox diagnosis. The work examined reported model performance, dataset limitations and demographic bias, which led to my interest in federated learning.</p>
+      </article>
+    </section>
+
+    <section id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <ol class="pubs">
+        <li>
+          <p class="pub-title">Benchmarking Vision Transformers and CNNs for Potato Foliar Disease: A Statistically Validated Study on Model Stability and Feature Attribution</p>
+          <p class="authors"><strong>Rahul Nagilla</strong> et al.</p>
+          <p class="venue">ICICCS 2026 · Accepted</p>
+          <p class="links"><a href="https://github.com/RahulNagilla01/AttentionVsConvolution">Code</a></p>
+        </li>
+        <li>
+          <p class="pub-title"><a href="https://doi.org/10.1007/978-3-032-03751-0_17">Analysis of Multiple AI-Learning Techniques to Detect and Classify Monkeypox</a></p>
+          <p class="authors"><strong>R. Nagilla</strong>, A. Koul, B. Baruah, U. Gupta</p>
+          <p class="venue">ICDAM 2025 · Springer, Lecture Notes in Networks and Systems</p>
+          <p class="links"><a href="https://doi.org/10.1007/978-3-032-03751-0_17">Publisher / DOI</a></p>
+        </li>
+        <li>
+          <p class="pub-title"><a href="https://doi.org/10.1007/978-3-032-19672-9_29">The Evolution and Impact of No-Code Platforms on Full-Stack Development</a></p>
+          <p class="authors">Sanchit, S. Kalra, M. S. A. Vardhan, J. Singh, <strong>R. Nagilla</strong></p>
+          <p class="venue">ICTCS 2025 · Springer, Lecture Notes in Networks and Systems</p>
+          <p class="links"><a href="https://doi.org/10.1007/978-3-032-19672-9_29">Publisher / DOI</a></p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected research projects</h2>
+      <article class="entry">
+        <h3><a href="https://github.com/RahulNagilla01/LayoutProbe">LayoutProbe</a></h3>
+        <p class="meta">Independent project · Representation learning and domain generalization</p>
+        <p>A layer-wise probing study of ViT representations on DocLayNet. I examined how layout-class and document-domain information are encoded across transformer layers, using linear probes and held-out domains to investigate generalization.</p>
+      </article>
+      <article class="entry">
+        <h3><a href="https://github.com/RahulNagilla01/herg-linear-probing">Linear probing of scientific concepts in LLMs</a></h3>
+        <p class="meta">Independent project · Model interpretability</p>
+        <p>An exploratory study of hERG channel-blocking information in Pythia-1B representations. I compared logistic regression and difference-of-means probes across layers, with shuffled-label controls to assess the predictive signal.</p>
+      </article>
+    </section>
+
+    <section id="service" aria-labelledby="service-title">
+      <h2 id="service-title">Academic service</h2>
+      <p>Research Head, ACM student chapter at Bennett University (since July 2024).</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Rahul Nagilla · Last updated December 2026</div>
+  </footer>
 </body>
 </html>
